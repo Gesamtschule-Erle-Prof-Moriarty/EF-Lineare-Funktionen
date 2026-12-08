@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steigung und Funktionsgleichung bestimmen · EF Mathematik</title>
+<style>
+:root{
+  --ink:#1d2433; --muted:#5b6475; --line:#d9dde5; --paper:#ffffff; --bg:#f4f5f2;
+  --accent:#1f6f78; --accent-soft:#e3f0f1; --warm:#c2571a; --ok:#2e7d4f; --ok-soft:#e5f3ea;
+  --bad:#b3261e; --bad-soft:#fbe9e7; --hint:#8a6d00; --hint-soft:#fff6d6;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+a{color:var(--accent)}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;padding:6px 10px;z-index:9}
+header.top{background:var(--paper);border-bottom:1px solid var(--line)}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+.kicker{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:28px 0 4px}
+h1{font-size:clamp(28px,4.5vw,40px);line-height:1.15;margin:0 0 10px}
+.lead{color:var(--muted);margin:0 0 18px;max-width:640px}
+.progress{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:0 0 18px}
+.bar{flex:1;min-width:180px;height:10px;background:#e8eaee;border-radius:6px;overflow:hidden}
+.bar>span{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.progress small{color:var(--muted)}
+nav.toc{position:sticky;top:0;z-index:5;background:rgba(244,245,242,.95);backdrop-filter:blur(4px);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding:8px 18px}
+nav.toc a{white-space:nowrap;text-decoration:none;color:var(--ink);font-size:14px;padding:6px 10px;border-radius:6px;border:1px solid var(--line);background:#fff}
+nav.toc a:hover{border-color:var(--accent)}
+nav.toc a .tick{color:var(--ok);font-weight:700}
+main{padding:24px 0 60px}
+section.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:22px 22px 8px;margin:0 0 22px}
+section.card>h2{font-size:22px;margin:0 0 6px;display:flex;align-items:baseline;gap:10px}
+section.card>h2 .num{color:var(--accent)}
+.intro{border-left:4px solid var(--accent);background:var(--accent-soft);padding:12px 16px;border-radius:0 8px 8px 0;margin:10px 0 16px}
+.intro p{margin:.35em 0}
+.example{border:1px dashed #b9c3c9;border-radius:8px;padding:12px 16px;margin:12px 0 16px;display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+.example .txt{flex:1;min-width:240px}
+.example .txt p{margin:.3em 0}
+.example h4{margin:0 0 4px;font-size:15px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.eq,.pt{white-space:nowrap}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.1;font-size:.92em;margin:0 .12em}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .2em}
+.fr>span:last-child{padding:0 .2em}
+table.wt{border-collapse:collapse;margin:8px 0 10px;font-variant-numeric:tabular-nums}
+table.wt th,table.wt td{border:1px solid #9aa3ad;padding:5px 14px;text-align:center;min-width:44px}
+table.wt th{background:#eef1f3}
+table.wt td.miss{background:var(--hint-soft);font-weight:700}
+.part{border-top:1px solid var(--line);padding:16px 0 14px}
+.part .q{margin:0 0 10px}
+.part .q b.l{display:inline-block;min-width:1.6em}
+.op{font-weight:700}
+.inputs{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:8px 0}
+.inputs label{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.inputs input,.inputs select{font:inherit;font-weight:500;padding:6px 8px;border:1.5px solid #aab2bd;border-radius:6px;width:6.5em;background:#fff}
+.inputs select{width:auto;max-width:100%}
+.inputs input.wide{width:9em}
+.inputs .ok{border-color:var(--ok);background:var(--ok-soft)}
+.inputs .bad{border-color:var(--bad);background:var(--bad-soft)}
+.live{color:var(--muted);font-size:15px;margin:2px 0 6px;min-height:1.4em}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+button{font:inherit;font-size:15px;padding:7px 14px;border-radius:6px;border:1.5px solid var(--accent);background:#fff;color:var(--accent);cursor:pointer}
+button.primary{background:var(--accent);color:#fff}
+button:hover{filter:brightness(.95)}
+button.ghost{border-color:#aab2bd;color:var(--muted)}
+.feedback{margin:8px 0 0;font-size:15.5px}
+.feedback .msg{padding:8px 12px;border-radius:6px;margin:6px 0}
+.feedback .msg.ok{background:var(--ok-soft);color:#1e5a37}
+.feedback .msg.bad{background:var(--bad-soft);color:#8a1c16}
+.hints p{background:var(--hint-soft);border-left:4px solid #e0b400;padding:8px 12px;margin:8px 0;border-radius:0 6px 6px 0;font-size:15.5px}
+.solution{background:#f7f8fa;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0 0}
+.solution p{margin:.35em 0}
+.solution .tag{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:10px;margin-left:8px;vertical-align:middle}
+.badge.ok{background:var(--ok-soft);color:var(--ok)}
+.sub{font-weight:600;margin:12px 0 4px}
+textarea{font:inherit;font-size:15px;width:100%;min-height:64px;padding:8px;border:1.5px solid #aab2bd;border-radius:6px;resize:vertical}
+table.ws{border-collapse:collapse;width:100%;margin:8px 0}
+table.ws th,table.ws td{border:1px solid #9aa3ad;padding:8px;vertical-align:top;text-align:left}
+table.ws th{background:#eef1f3}
+.check li{list-style:none;margin:6px 0}
+.check{padding-left:0}
+.check label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.check input{width:20px;height:20px;margin-top:3px;accent-color:var(--accent)}
+.train-head{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
+.train-head button.on{background:var(--accent);color:#fff}
+.score{color:var(--muted);font-size:15px}
+footer{color:var(--muted);font-size:14px;text-align:center;padding:0 18px 40px}
+svg text{font-family:system-ui,Arial,sans-serif}
+@media (max-width:560px){section.card{padding:16px 14px 6px}body{font-size:16px}}
+@media print{nav.toc,.actions,.progress,footer{display:none}section.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+
+<header class="top">
+  <div class="wrap">
+    <p class="kicker">EF Mathematik · Lineare Funktionen</p>
+    <h1>Steigung und Funktionsgleichung bestimmen</h1>
+    <p class="lead">Eine lineare Funktion hat die Gleichung <span class="eq">f(x) = m · x + b</span>. Hier üben Sie, wie man m und b aus einem Graphen, aus einer Wertetabelle und aus zwei Punkten bestimmt. Rechnen Sie zuerst auf Papier, ohne Taschenrechner. Tragen Sie dann Ihr Ergebnis ein und lassen Sie es prüfen.</p>
+    <div class="progress">
+      <div class="bar" aria-hidden="true"><span id="barFill"></span></div>
+      <small id="barText">0 von 0 Teilaufgaben richtig</small>
+      <button class="ghost" id="resetBtn" type="button">Fortschritt zurücksetzen</button>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Abschnitte">
+  <div class="wrap">
+    <a href="#a1" data-sec="1">1 · Graph</a>
+    <a href="#a2" data-sec="2">2 · Wertetabelle</a>
+    <a href="#a3" data-sec="3">3 · Zwei Punkte</a>
+    <a href="#a4" data-sec="4">4 · Taxifahrt</a>
+    <a href="#zusatz" data-sec="Z">Zusatz</a>
+    <a href="#wissen">Wissensspeicher</a>
+    <a href="#training">Weiter üben</a>
+    <a href="#checkliste">Checkliste</a>
+  </div>
+</nav>
+
+<main id="inhalt">
+<div class="wrap">
+
+<!-- ============ 1 GRAPH ============ -->
+<section class="card" id="a1">
+  <h2><span class="num">1</span> Aus dem Graphen</h2>
+  <div class="intro">
+    <p>Die Steigung lesen Sie mit einem Steigungsdreieck ab: Gehen Sie von einem Punkt der Geraden nach rechts und dann nach oben oder unten bis zur Geraden.</p>
+    <p class="eq">m = <span class="fr"><span>nach oben oder unten</span><span>nach rechts</span></span></p>
+    <p>Geht es nach unten, ist die Zahl oben im Bruch negativ. Beispiel: 1 nach rechts, 3 nach unten: <span class="eq">m = <span class="fr"><span>−3</span><span>1</span></span> = −3</span>.</p>
+  </div>
+  <div class="example">
+    <div class="txt">
+      <h4>Beispiel</h4>
+      <p>Die Gerade f geht durch <span class="pt">P(0 | 1)</span> und <span class="pt">Q(2 | 5)</span>.</p>
+      <p>Von P aus geht es 2 Einheiten nach rechts und 4 Einheiten nach oben bis Q.</p>
+      <p>Also ist <span class="eq">m = <span class="fr"><span>4</span><span>2</span></span> = 2</span>.</p>
+      <p>f schneidet die y-Achse bei 1, also ist <span class="eq">b = 1</span>.</p>
+      <p><span class="eq">f(x) = 2x + 1</span></p>
+      <p>Probe mit <span class="pt">Q(2 | 5)</span>: <span class="eq">f(2) = 2 · 2 + 1 = 5</span>. Stimmt.</p>
+    </div>
+    <div id="gExample"></div>
+  </div>
+
+  <p>Die Geraden g und h sind lineare Funktionen.</p>
+  <div id="g1" style="margin:6px 0 4px"></div>
+
+  <div class="part" data-id="1a" data-fname="g">
+    <p class="q"><b class="l">a)</b> <span class="op">Bestimmen</span> Sie m und b für die Gerade g. <span class="op">Geben</span> Sie g(x) <span class="op">an</span>.</p>
+    <div class="inputs">
+      <label>m = <input data-role="m" data-ans="-2" data-err='{"2":"Der Betrag stimmt. Schauen Sie noch einmal: Geht g von links nach rechts nach oben oder nach unten?","-0.5":"Sie haben oben und unten im Bruch vertauscht. Oben steht die Bewegung nach oben oder unten.","0.5":"Prüfen Sie zwei Dinge: die Richtung (oben/unten) und was oben im Bruch steht."}' inputmode="text" autocomplete="off"></label>
+      <label>b = <input data-role="b" data-ans="4" data-err='{"2":"2 ist die Stelle, an der g die x-Achse schneidet. Gesucht ist der Schnittpunkt mit der y-Achse."}' inputmode="text" autocomplete="off"></label>
+    </div>
+    <div class="live"></div>
+    <div class="actions"><button class="primary check" type="button">Prüfen</button><button class="hint" type="button">Tipp</button><button class="sol ghost" type="button">Lösung zeigen</button></div>
+    <div class="feedback"></div>
+    <div class="hints">
+      <p hidden>Suchen Sie zwei Punkte auf g, die genau auf Kästchenecken liegen. Zum Beispiel den Schnittpunkt mit der y-Achse und den Schnittpunkt mit der x-Achse.</p>
+      <p hidden>Von <span class="pt">(0 | 4)</span> nach <span class="pt">(2 | 0)</span>: Wie viele Einheiten nach rechts? Wie viele nach oben oder unten?</p>
+    </div>
+    <div class="solution" hidden><p class="tag">Lösung</p>
+      <p>Von <span class="pt">(0 | 4)</span> aus 2 nach rechts und 4 nach unten bis <span class="pt">(2 | 0)</span>: <span class="eq">m = <span class="fr"><span>−4</span><span>2</span></span> = −2</span>.</p>
+      <p>g schneidet die y-Achse bei 4, also <span class="eq">b = 4</span>.</p>
+      <p><span class="eq">g(x) = −2x + 4</span>. Probe mit <span class="pt">(2 | 0)</span>: <span class="eq">g(2) = −2 · 2 + 4 = 0</span>. Stimmt.</p>
+    </div>
+  </div>
+
+  <div class="part" data-id="1b" data-fname="h">
+    <p class="q"><b class="l">b)</b> Tim sagt: „Bei h gehe ich 2 nach rechts und 1 nach oben. Also ist m = 2.“ <span class="op">Prüfen</span> Sie Tims Aussage. <span class="op">Geben</span> Sie h(x) <span class="op">an</span>.</p>
+    <div class="inputs">
+      <label>Tim hat … <select data-ans="nein"><option value="">bitte wählen</option><option value="ja">recht</option><option value="nein">nicht recht</option></select></label>
+    </div>
+    <div class="inputs">
+      <label>m = <input data-role="m" data-ans="0.5" data-err='{"2":"Das ist Tims Wert. Was steht beim Steigungsdreieck oben im Bruch, was unten?","-0.5":"Prüfen Sie die Richtung: h steigt von links nach rechts."}' autocomplete="off"></label>
+      <label>b = <input data-role="b" data-ans="-1" data-err='{"2":"2 ist die Nullstelle. Gesucht ist der Schnittpunkt mit der y-Achse.","1":"Achten Sie darauf, ob h die y-Achse oberhalb oder unterhalb von 0 schneidet."}' autocomplete="off"></label>
+    </div>
+    <div class="live"></div>
+    <p class="score" style="margin:4px 0">Brüche können Sie so eingeben: <b>1/2</b> oder <b>0,5</b>.</p>
+    <div class="actions"><button class="primary check" type="button">Prüfen</button><button class="hint" type="button">Tipp</button><button class="sol ghost" type="button">Lösung zeigen</button></div>
+    <div class="feedback"></div>
+    <div class="hints">
+      <p hidden>Schreiben Sie Tims Bewegung als Bruch nach der Regel aus dem Kasten oben auf.</p>
+      <p hidden>Oben im Bruch steht „1 nach oben“, unten „2 nach rechts“.</p>
+    </div>
+    <div class="solution" hidden><p class="tag">Lösung</p>
+      <p>Tim hat oben und unten im Bruch vertauscht. Richtig ist <span class="eq">m = <span class="fr"><span>1</span><span>2</span></span></span> (1 nach oben geteilt durch 2 nach rechts).</p>
+      <p>h schneidet die y-Achse bei −1, also <span class="eq">b = −1</span>. <span class="eq">h(x) = <span class="fr"><span>1</span><span>2</span></span>x − 1</span></p>
+      <p>Probe mit <span class="pt">(4 | 1)</span>: <span class="eq">h(4) = <span class="fr"><span>1</span><span>2</span></span> · 4 − 1 = 1</span>. Stimmt.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2 TABELLE ============ -->
+<section class="card" id="a2">
+  <h2><span class="num">2</span> Aus einer Wertetabelle</h2>
+  <div class="intro">
+    <p>In einer Wertetabelle sehen Sie, wie sich y ändert, wenn sich x ändert.</p>
+    <p class="eq">m = <span class="fr"><span>Änderung von y</span><span>Änderung von x</span></span></p>
+    <p>b ist der y-Wert bei <span class="eq">x = 0</span>.</p>
+  </div>
+  <div class="example"><div class="txt">
+    <h4>Beispiel</h4>
+    <table class="wt"><tr><th>x</th><td>0</td><td>1</td><td>2</td><td>3</td></tr><tr><th>f(x)</th><td>−1</td><td>2</td><td>5</td><td>8</td></tr></table>
+    <p>Wird x um 1 größer, dann wird y um 3 größer. Also ist <span class="eq">m = <span class="fr"><span>3</span><span>1</span></span> = 3</span>.</p>
+    <p>Bei <span class="eq">x = 0</span> steht −1, also ist <span class="eq">b = −1</span>. <span class="eq">f(x) = 3x − 1</span></p>
+    <p>Probe mit <span class="eq">x = 2</span>: <span class="eq">f(2) = 3 · 2 − 1 = 5</span>. Stimmt.</p>
+  </div></div>
+
+  <div class="part" data-id="2a" data-fname="f">
+    <p class="q"><b class="l">a)</b> <span class="op">Bestimmen</span> Sie m und b. <span class="op">Geben</span> Sie f(x) <span class="op">an</span>.</p>
+    <table class="wt"><tr><th>x</th><td>0</td><td>1</td><td>2</td><td>3</td></tr><tr><th>f(x)</th><td>7</td><td>5</td><td>3</td><td>1</td></tr></table>
+    <div class="inputs">
+      <label>m = <input data-role="m" data-ans="-2" data-err='{"2":"Der Betrag stimmt. Werden die y-Werte größer oder kleiner?"}' autocomplete="off"></label>
+      <label>b = <input data-role="b" data-ans="7" autocomplete="off"></label>
+    </div>
+    <div class="live"></div>
+    <div class="actions"><button class="primary check" type="button">Prüfen</button><button class="hint" type="button">Tipp</button><button class="sol ghost" type="button">Lösung zeigen</button></div>
+    <div class="feedback"></div>
+    <div class="hints">
+      <p hidden>Vergleichen Sie zwei Nachbarspalten: Um wie viel ändert sich y, wenn x um 1 größer wird?</p>
+      <p hidden>Von 7 auf 5: Das ist eine Änderung um −2.</p>
+    </div>
+    <div class="solution" hidden><p class="tag">Lösung</p>
+      <p>Wird x um 1 größer, wird y um 2 kleiner: <span class="eq">m = <span class="fr"><span>−2</span><span>1</span></span> = −2</span>. Bei <span class="eq">x = 0</span> steht 7: <span class="eq">b = 7</span>.</p>
+      <p><span class="eq">f(x) = −2x + 7</span>. Probe mit <span class="eq">x = 3</span>: <span class="eq">f(3) = −6 + 7 = 1</span>. Stimmt.</p>
+    </div>
+  </div>
+
+  <div class="part" data-id="2b" data-fname="f">
+    <p class="q"><b class="l">b)</b> <span class="op">Ergänzen</span> Sie den fehlenden Wert. <span class="op">Bestimmen</span> Sie m und b. <span class="op">Geben</span> Sie f(x) <span class="op">an</span>.</p>
+    <table class="wt"><tr><th>x</th><td>0</td><td>2</td><td>4</td><td>6</td><td>8</td></tr><tr><th>f(x)</th><td class="miss">?</td><td>3</td><td>4</td><td>5</td><td>6</td></tr></table>
+    <div class="inputs">
+      <label>fehlender Wert: <input data-ans="2" data-err='{"1":"Die Tabelle geht in 2er-Schritten. Wie stark ändert sich y bei einem 2er-Schritt?"}' autocomplete="off"></label>
+      <label>m = <input data-role="m" data-ans="0.5" data-err='{"1":"Achten Sie auf die x-Werte: x wird nicht um 1 größer.","2":"Sie haben oben und unten vertauscht. Oben steht die Änderung von y."}' autocomplete="off"></label>
+      <label>b = <input data-role="b" data-ans="2" autocomplete="off"></label>
+    </div>
+    <div class="live"></div>
+    <div class="actions"><button class="primary check" type="button">Prüfen</button><button class="hint" type="button">Tipp</button><button class="sol ghost" type="button">Lösung zeigen</button></div>
+    <div class="feedback"></div>
+    <div class="hints">
+      <p hidden>Lesen Sie zuerst die x-Zeile genau: Um wie viel wird x von Spalte zu Spalte größer?</p>
+      <p hidden>Für b rechnen Sie einen Schritt zurück: von <span class="eq">x = 2</span> zu <span class="eq">x = 0</span>.</p>
+    </div>
+    <div class="solution" hidden><p class="tag">Lösung</p>
+      <p>Wird x um 2 größer, wird y um 1 größer: <span class="eq">m = <span class="fr"><span>1</span><span>2</span></span></span>.</p>
+      <p>Von <span class="eq">x = 2</span> zurück zu <span class="eq">x = 0</span>: y wird um 1 kleiner, also <span class="eq">3 − 1 = 2</span>. <span class="eq">b = 2</span>.</p>
+      <p><span class="eq">f(x) = <span class="fr"><span>1</span><span>2</span></span>x + 2</span>. Probe mit <span class="eq">x = 8</span>: <span class="eq">f(8) = 4 + 2 = 6</span>. Stimmt.</p>
+    </div>
+  </div>
+
+  <div class="part" data-id="2c" data-fname="f">
+    <p class="q"><b class="l">c)</b> Lena sagt: „Von 3 auf 5 sind es 2, von 5 auf 9 sind es 4. Die y-Werte wachsen nicht gleichmäßig. Also ist das keine lineare Funktion.“</p>
+    <table class="wt"><tr><th>x</th><td>0</td><td>1</td><td>2</td><td>4</td><td>5</td></tr><tr><th>f(x)</th><td class="miss">?</td><td>3</td><td>5</td><td>9</td><td>11</td></tr></table>
+    <p class="q"><span class="op">Prüfen</span> Sie Lenas Aussage. <span class="op">Geben</span> Sie f(x) <span class="op">an</span>, falls es möglich ist.</p>
+    <div class="inputs">
+      <label>Lena hat … <select data-ans="nein"><option value="">bitte wählen</option><option value="ja">recht</option><option value="nein">nicht recht</option></select></label>
+    </div>
+    <div class="inputs">
+      <label>m = <input data-role="m" data-ans="2" data-err='{"4":"Schauen Sie auf die x-Zeile zwischen 2 und 4."}' autocomplete="off"></label>
+      <label>b = <input data-role="b" data-ans="1" autocomplete="off"></label>
+    </div>
+    <div class="live"></div>
+    <div class="actions"><button class="primary check" type="button">Prüfen</button><button class="hint" type="button">Tipp</button><button class="sol ghost" type="button">Lösung zeigen</button></div>
+    <div class="feedback"></div>
+    <div class="hints">
+      <p hidden>Lena schaut nur auf die y-Zeile. Lesen Sie auch die x-Zeile Spalte für Spalte.</p>
+      <p hidden>Von <span class="eq">x = 2</span> auf <span class="eq">x = 4</span>: Um wie viel wird x größer? Teilen Sie die Änderung von y durch diese Zahl.</p>
+    </div>
+    <div class="solution" hidden><p class="tag">Lösung</p>
+      <p>Lena irrt. Von <span class="eq">x = 2</span> auf <span class="eq">x = 4</span> wird x um 2 größer, nicht um 1.</p>
+      <p><span class="eq">m = <span class="fr"><span>4</span><span>2</span></span> = 2</span>, genauso wie bei <span class="eq"><span class="fr"><span>2</span><span>1</span></span> = 2</span>. Die Funktion ist linear.</p>
+      <p>Bei <span class="eq">x = 0</span>: <span class="eq">3 − 2 = 1</span>, also <span class="eq">b = 1</span>. <span class="eq">f(x) = 2x + 1</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3 ZWEI PUNKTE ============ -->
+<section class="card" id="a3">
+  <h2><span class="num">3</span> Aus zwei Punkten</h2>
+  <div class="intro">
+    <p>Für zwei Punkte <span class="pt">P(x<sub>1</sub> | y<sub>1</sub>)</span> und <span class="pt">Q(x<sub>2</sub> | y<sub>2</sub>)</span> auf der Geraden gilt:</p>
+    <p class="eq">m = <span class="fr"><span>y<sub>2</sub> − y<sub>1</sub></span><span>x<sub>2</sub> − x<sub>1</sub></span></span></p>
+    <p>Danach setzen Sie einen Punkt in <span class="eq">y = m · x + b</span> ein und lösen nach b auf.</p>
+  </div>
+  <div class="example"><div class="txt">
+    <h4>Beispiel</h4>
+    <p><span class="pt">P(1 | 3)</span> und <span class="pt">Q(4 | 9)</span></p>
+    <p><span class="eq">m = <span class="fr"><span>9 − 3</span><span>4 − 1</span></span> = <span class="fr"><span>6</span><span>3</span></span> = 2</span></p>
+    <p><span class="pt">P(1 | 3)</span> einsetzen: <span class="eq">3 = 2 · 1 + b</span>, also <span class="eq">3 = 2 + b</span> und <span class="eq">b = 1</span>.</p>
+    <p><span class="eq">f(x) = 2x + 1</span>. Probe mit <span class="pt">Q(4 | 9)</span>: <span class="eq">f(4) = 2 · 4 + 1 = 9</span>. Stimmt.</p>
+  </div></div>
+
+  <div class="part" data-id="3a1" data-fname="f">
+    <p class="q"><b class="l">a)</b> <span class="op">Bestimmen</span> Sie die Funktionsgleichung der Geraden durch die Punkte. <span class="op">Machen</span> Sie eine Probe.</p>
+    <p class="sub"><span class="pt">A(2 | 1)</span> und <span class="pt">B(5 | 7)</span></p>
+    <div class="inputs">
+      <label>m = <input data-role="m" data-ans="2" data-err='{"0.5":"Oben im Bruch steht die Differenz der y-Werte."}' autocomplete="off"></label>
+      <label>b = <input data-role="b" data-ans="-3" data-err='{"3":"Prüfen Sie das Vorzeichen beim Auflösen: 1 = 4 + b."}' autocomplete="off"></label>
+    </div>
+    <div class="live"></div>
+    <div class="actions"><button class="primary check" type="button">Prüfen</button><button class="hint" type="button">Tipp</button><button class="sol ghost" type="button">Lösung zeigen</button></div>
+    <div class="feedback"></div>
+    <div class="hints">
+      <p hidden>Setzen Sie die Koordinaten in die Formel ein. Nehmen Sie oben und unten denselben Punkt zuerst.</p>
+      <p hidden>Für b: Setzen Sie <span class="pt">A(2 | 1)</span> in <span class="eq">y = m · x + b</span> ein.</p>
+    </div>
+    <div class="solution" hidden><p class="tag">Lösung</p>
+      <p><span class="eq">m = <span class="fr"><span>7 − 1</span><span>5 − 2</span></span> = <span class="fr"><span>6</span><span>3</span></span> = 2</span></p>
+      <p>A einsetzen: <span class="eq">1 = 2 · 2 + b</span>, also <span class="eq">1 = 4 + b</span> und <span class="eq">b = −3</span>.</p>
+      <p><span class="eq">f(x) = 2x − 3</span>. Probe mit B: <span class="eq">f(5) = 10 − 3 = 7</span>. Stimmt.</p>
+    </div>
+  </div>
+
+  <div class="part" data-id="3a2" data-fname="f">
+    <p class="sub"><span class="pt">C(−1 | 5)</span> und <span class="pt">D(3 | −3)</span></p>
+    <div class="inputs">
+      <label>m = <input data-role="m" data-ans="-2" data-err='{"-4":"Prüfen Sie den Nenner: 3 − (−1) ist nicht 2.","2":"Prüfen Sie das Vorzeichen im Zähler: −3 − 5."}' autocomplete="off"></label>
+      <label>b = <input data-role="b" data-ans="3" data-err='{"7":"Prüfen Sie das Einsetzen: −2 · (−1) ist positiv.","-3":"Prüfen Sie das Einsetzen: −2 · (−1) = 2."}' autocomplete="off"></label>
+    </div>
+    <div class="live"></div>
+    <div class="actions"><button class="primary check" type="button">Prüfen</button><button class="hint" type="button">Tipp</button><button class="sol ghost" type="button">Lösung zeigen</button></div>
+    <div class="feedback"></div>
+    <div class="hints">
+      <p hidden>Schreiben Sie negative Zahlen in der Formel in Klammern.</p>
+      <p hidden>Nenner: <span class="eq">3 − (−1)</span>. Minus mal minus ergibt plus.</p>
+    </div>
+    <div class="solution" hidden><p class="tag">Lösung</p>
+      <p><span class="eq">m = <span class="fr"><span>−3 − 5</span><span>3 − (−1)</span></span> = <span class="fr"><span>−8</span><span>4</span></span> = −2</span></p>
+      <p>C einsetzen: <span class="eq">5 = −2 · (−1) + b</span>, also <span class="eq">5 = 2 + b</span> und <span class="eq">b = 3</span>.</p>
+      <p><span class="eq">f(x) = −2x + 3</span>. Probe mit D: <span class="eq">f(3) = −6 + 3 = −3</span>. Stimmt.</p>
+    </div>
+  </div>
+
+  <div class="part" data-id="3b">
+    <p class="q"><b class="l">b)</b> Tim rechnet die Steigung der Geraden durch <span class="pt">E(1 | 2)</span> und <span class="pt">F(3 | 8)</span> so aus:</p>
+    <p class="eq" style="margin-left:1.6em">m = <span class="fr"><span>8 − 2</span><span>1 − 3</span></span> = <span class="fr"><span>6</span><span>−2</span></span> = −3</p>
+    <p class="q"><span class="op">Erklären</span> Sie Tims Fehler. <span class="op">Geben</span> Sie die richtige Steigung <span class="op">an</span>.</p>
+    <div class="inputs">
+      <label style="font-weight:500">Tims Fehler: <select data-ans="order"><option value="">bitte wählen</option><option value="sign">Er hat sich bei 8 − 2 verrechnet.</option><option value="order">Er nimmt oben F zuerst, unten aber E zuerst.</option><option value="swap">Er hat x- und y-Werte vertauscht.</option></select></label>
+    </div>
+    <div class="inputs"><label>richtige Steigung m = <input data-ans="3" data-err='{"-3":"Das ist Tims Ergebnis."}' autocomplete="off"></label></div>
+    <div class="actions"><button class="primary check" type="button">Prüfen</button><button class="hint" type="button">Tipp</button><button class="sol ghost" type="button">Lösung zeigen</button></div>
+    <div class="feedback"></div>
+    <div class="hints">
+      <p hidden>Markieren Sie in Tims Bruch alle Zahlen, die zu E gehören, und alle, die zu F gehören.</p>
+      <p hidden>Steigt die Gerade von E nach F oder fällt sie? Passt dazu ein negatives m?</p>
+    </div>
+    <div class="solution" hidden><p class="tag">Lösung</p>
+      <p>Tim nimmt oben zuerst F und unten zuerst E. Er muss oben und unten denselben Punkt zuerst nehmen.</p>
+      <p>Richtig: <span class="eq">m = <span class="fr"><span>8 − 2</span><span>3 − 1</span></span> = <span class="fr"><span>6</span><span>2</span></span> = 3</span>.</p>
+    </div>
+  </div>
+
+  <div class="part" data-id="3c">
+    <p class="q"><b class="l">c)</b> Hier ist nur die Steigung gefragt. <span class="op">Berechnen</span> Sie m für die Gerade durch <span class="pt">G(−2 | −1)</span> und <span class="pt">H(4 | 2)</span>.</p>
+    <div class="inputs"><label>m = <input data-ans="0.5" data-err='{"2":"Sie haben oben und unten vertauscht.","1.5":"Prüfen Sie den Nenner: 4 − (−2).","1":"Prüfen Sie den Zähler: 2 − (−1)."}' autocomplete="off"></label></div>
+    <div class="actions"><button class="primary check" type="button">Prüfen</button><button class="hint" type="button">Tipp</button><button class="sol ghost" type="button">Lösung zeigen</button></div>
+    <div class="feedback"></div>
+    <div class="hints">
+      <p hidden>Beide Punkte haben negative Koordinaten. Setzen Sie Klammern.</p>
+      <p hidden>Kürzen Sie den Bruch am Ende so weit wie möglich.</p>
+    </div>
+    <div class="solution" hidden><p class="tag">Lösung</p>
+      <p><span class="eq">m = <span class="fr"><span>2 − (−1)</span><span>4 − (−2)</span></span> = <span class="fr"><span>3</span><span>6</span></span> = <span class="fr"><span>1</span><span>2</span></span></span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4 TAXI ============ -->
+<section class="card" id="a4">
+  <h2><span class="num">4</span> Taxifahrt</h2>
+  <p>Die Kosten einer Taxifahrt hängen linear von der Strecke ab. x ist die Strecke in km, f(x) sind die Kosten in Euro. Eine Fahrt über <span class="eq">4 km</span> kostet <span class="eq">11 €</span>. Eine Fahrt über <span class="eq">10 km</span> kostet <span class="eq">23 €</span>.</p>
+
+  <div class="part" data-id="4a" data-fname="f">
+    <p class="q"><b class="l">a)</b> <span class="op">Bestimmen</span> Sie die Funktionsgleichung von f.</p>
+    <div class="inputs">
+      <label>m = <input data-role="m" data-ans="2" data-err='{"0.5":"Oben im Bruch stehen die Kosten (y-Werte)."}' autocomplete="off"></label>
+      <label>b = <input data-role="b" data-ans="3" autocomplete="off"></label>
+    </div>
+    <div class="live"></div>
+    <div class="actions"><button class="primary check" type="button">Prüfen</button><button class="hint" type="button">Tipp</button><button class="sol ghost" type="button">Lösung zeigen</button></div>
+    <div class="feedback"></div>
+    <div class="hints">
+      <p hidden>Schreiben Sie die beiden Angaben als Punkte <span class="pt">(x | f(x))</span>.</p>
+      <p hidden>Die Punkte sind <span class="pt">(4 | 11)</span> und <span class="pt">(10 | 23)</span>. Weiter wie in Aufgabe 3.</p>
+    </div>
+    <div class="solution" hidden><p class="tag">Lösung</p>
+      <p>Punkte <span class="pt">(4 | 11)</span> und <span class="pt">(10 | 23)</span>: <span class="eq">m = <span class="fr"><span>23 − 11</span><span>10 − 4</span></span> = <span class="fr"><span>12</span><span>6</span></span> = 2</span></p>
+      <p><span class="pt">(4 | 11)</span> einsetzen: <span class="eq">11 = 2 · 4 + b</span>, also <span class="eq">11 = 8 + b</span> und <span class="eq">b = 3</span>.</p>
+      <p><span class="eq">f(x) = 2x + 3</span>. Probe: <span class="eq">f(10) = 20 + 3 = 23</span>. Stimmt.</p>
+    </div>
+  </div>
+
+  <div class="part" data-id="4b">
+    <p class="q"><b class="l">b)</b> <span class="op">Erklären</span> Sie, was m und b bei der Taxifahrt bedeuten.</p>
+    <p class="score" style="margin:0 0 6px">Schreiben Sie Ihre Erklärung zuerst in eigenen Worten auf. Wählen Sie dann aus.</p>
+    <div class="inputs">
+      <label style="font-weight:500">m = 2 bedeutet: <select data-ans="km"><option value="">bitte wählen</option><option value="grund">Man zahlt 2 € Grundgebühr.</option><option value="km">Jeder Kilometer kostet 2 €.</option><option value="fahrt">Man fährt 2 km.</option></select></label>
+    </div>
+    <div class="inputs">
+      <label style="font-weight:500">b = 3 bedeutet: <select data-ans="grund"><option value="">bitte wählen</option><option value="km">Jeder Kilometer kostet 3 €.</option><option value="grund">3 € zahlt man immer, auch bei 0 km.</option><option value="min">Man muss mindestens 3 km fahren.</option></select></label>
+    </div>
+    <div class="actions"><button class="primary check" type="button">Prüfen</button><button class="hint" type="button">Tipp</button><button class="sol ghost" type="button">Lösung zeigen</button></div>
+    <div class="feedback"></div>
+    <div class="hints">
+      <p hidden>m sagt, um wie viel f(x) größer wird, wenn x um 1 größer wird. Was ist x hier, was ist f(x)?</p>
+      <p hidden>b ist der Wert bei <span class="eq">x = 0</span>. Was kostet eine Fahrt über <span class="eq">0 km</span>?</p>
+    </div>
+    <div class="solution" hidden><p class="tag">Lösung</p>
+      <p><span class="eq">m = 2</span>: Jeder Kilometer kostet 2 €.</p>
+      <p><span class="eq">b = 3</span>: 3 € zahlt man immer, auch bei <span class="eq">0 km</span> (Grundgebühr).</p>
+    </div>
+  </div>
+
+  <div class="part" data-id="4c">
+    <p class="q"><b class="l">c)</b> <span class="op">Berechnen</span> Sie die Kosten für eine Fahrt über <span class="eq">15 km</span>.</p>
+    <div class="inputs"><label>Kosten: <input data-ans="33" data-err='{"30":"Haben Sie die Grundgebühr vergessen?"}' autocomplete="off"> €</label></div>
+    <div class="actions"><button class="primary check" type="button">Prüfen</button><button class="hint" type="button">Tipp</button><button class="sol ghost" type="button">Lösung zeigen</button></div>
+    <div class="feedback"></div>
+    <div class="hints"><p hidden>Setzen Sie <span class="eq">x = 15</span> in Ihre Gleichung aus a) ein.</p></div>
+    <div class="solution" hidden><p class="tag">Lösung</p>
+      <p><span class="eq">f(15) = 2 · 15 + 3 = 33</span>. Die Fahrt kostet <span class="eq">33 €</span>.</p>
+    </div>
+  </div>
+
+  <div class="part" data-id="4d">
+    <p class="q"><b class="l">d)</b> Sie haben <span class="eq">25 €</span>. <span class="op">Berechnen</span> Sie, wie weit Sie höchstens fahren können.</p>
+    <div class="inputs"><label>Strecke: <input data-ans="11" data-err='{"53":"Sie haben 25 in f(x) eingesetzt. Hier ist aber f(x) = 25 bekannt, x ist gesucht.","12.5":"Haben Sie die Grundgebühr vergessen?"}' autocomplete="off"> km</label></div>
+    <div class="actions"><button class="primary check" type="button">Prüfen</button><button class="hint" type="button">Tipp</button><button class="sol ghost" type="button">Lösung zeigen</button></div>
+    <div class="feedback"></div>
+    <div class="hints">
+      <p hidden>Hier kennen Sie die Kosten, gesucht ist die Strecke. Stellen Sie eine Gleichung auf.</p>
+      <p hidden><span class="eq">2x + 3 = 25</span>. Lösen Sie nach x auf.</p>
+    </div>
+    <div class="solution" hidden><p class="tag">Lösung</p>
+      <p><span class="eq">2x + 3 = 25</span> &nbsp;| − 3<br><span class="eq">2x = 22</span> &nbsp;| : 2<br><span class="eq">x = 11</span>. Man kommt höchstens <span class="eq">11 km</span> weit.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ZUSATZ ============ -->
+<section class="card" id="zusatz">
+  <h2><span class="num">+</span> Zusatz</h2>
+  <div class="part" data-id="Z" style="border-top:0;padding-top:4px">
+    <p class="q">Liegen die Punkte <span class="pt">A(0 | 1)</span>, <span class="pt">B(2 | 4)</span> und <span class="pt">C(6 | 10)</span> auf einer Geraden? <span class="op">Begründen</span> Sie mit der Steigung.</p>
+    <div class="inputs">
+      <label>Steigung von A nach B: <input data-ans="1.5" autocomplete="off"></label>
+      <label>Steigung von B nach C: <input data-ans="1.5" autocomplete="off"></label>
+    </div>
+    <div class="inputs">
+      <label>Die Punkte liegen … <select data-ans="ja"><option value="">bitte wählen</option><option value="ja">auf einer Geraden</option><option value="nein">nicht auf einer Geraden</option></select></label>
+    </div>
+    <div class="actions"><button class="primary check" type="button">Prüfen</button><button class="hint" type="button">Tipp</button><button class="sol ghost" type="button">Lösung zeigen</button></div>
+    <div class="feedback"></div>
+    <div class="hints"><p hidden>Berechnen Sie die Steigung zwischen A und B und die Steigung zwischen B und C. Vergleichen Sie.</p></div>
+    <div class="solution" hidden><p class="tag">Lösung</p>
+      <p>A und B: <span class="eq">m = <span class="fr"><span>4 − 1</span><span>2 − 0</span></span> = <span class="fr"><span>3</span><span>2</span></span></span>. B und C: <span class="eq">m = <span class="fr"><span>10 − 4</span><span>6 − 2</span></span> = <span class="fr"><span>6</span><span>4</span></span> = <span class="fr"><span>3</span><span>2</span></span></span>.</p>
+      <p>Beide Geraden haben dieselbe Steigung und gehen durch B. Also sind sie dieselbe Gerade: <span class="eq">f(x) = <span class="fr"><span>3</span><span>2</span></span>x + 1</span>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WISSENSSPEICHER ============ -->
+<section class="card" id="wissen">
+  <h2>Wissensspeicher</h2>
+  <p>Ergänzen Sie die Tabelle in eigenen Worten. Vergleichen Sie danach mit dem Vorschlag.</p>
+  <table class="ws">
+    <tr><th style="width:18%">Gegeben</th><th>So finde ich m</th><th>So finde ich b</th></tr>
+    <tr><th>Graph</th><td><textarea data-store="ws-g-m"></textarea></td><td><textarea data-store="ws-g-b"></textarea></td></tr>
+    <tr><th>Wertetabelle</th><td><textarea data-store="ws-t-m"></textarea></td><td><textarea data-store="ws-t-b"></textarea></td></tr>
+    <tr><th>zwei Punkte</th><td><textarea data-store="ws-p-m"></textarea></td><td><textarea data-store="ws-p-b"></textarea></td></tr>
+  </table>
+  <p class="sub">Notieren Sie, worauf Sie selbst achten wollen (zum Beispiel bei 1b, 2c oder 3b).</p>
+  <textarea data-store="ws-notes"></textarea>
+  <div class="actions"><button class="sol-ws" type="button">Vorschlag vergleichen</button></div>
+  <div class="solution" id="wsSol" hidden><p class="tag">Vorschlag</p>
+    <table class="ws">
+      <tr><th style="width:18%">Gegeben</th><th>So finde ich m</th><th>So finde ich b</th></tr>
+      <tr><th>Graph</th><td>Steigungsdreieck: <span class="eq">m = <span class="fr"><span>nach oben oder unten</span><span>nach rechts</span></span></span>, nach unten: negativ</td><td>Schnittpunkt mit der y-Achse ablesen</td></tr>
+      <tr><th>Wertetabelle</th><td><span class="eq">m = <span class="fr"><span>Änderung von y</span><span>Änderung von x</span></span></span></td><td>y-Wert bei <span class="eq">x = 0</span>, notfalls zurückrechnen</td></tr>
+      <tr><th>zwei Punkte</th><td><span class="eq">m = <span class="fr"><span>y<sub>2</sub> − y<sub>1</sub></span><span>x<sub>2</sub> − x<sub>1</sub></span></span></span>, oben und unten derselbe Punkt zuerst</td><td>einen Punkt in <span class="eq">y = m · x + b</span> einsetzen, nach b auflösen</td></tr>
+    </table>
+    <p>Worauf man achten kann: Oben im Bruch steht die Änderung von y. Schritte in der Tabelle genau zählen.</p>
+  </div>
+</section>
+
+<!-- ============ TRAINING ============ -->
+<section class="card" id="training">
+  <h2>Weiter üben</h2>
+  <p>Hier bekommen Sie immer neue Aufgaben mit anderen Zahlen. Wählen Sie eine Darstellung.</p>
+  <div class="train-head">
+    <button type="button" data-mode="graph" class="on">Graph</button>
+    <button type="button" data-mode="table">Wertetabelle</button>
+    <button type="button" data-mode="points">Zwei Punkte</button>
+    <span class="score" id="trainScore" style="align-self:center"></span>
+  </div>
+  <div class="part" id="trainPart" data-fname="f" style="border-top:0;padding-top:4px">
+    <div id="trainTask"></div>
+    <div class="inputs">
+      <label>m = <input data-role="m" id="tM" autocomplete="off"></label>
+      <label>b = <input data-role="b" id="tB" autocomplete="off"></label>
+    </div>
+    <div class="live"></div>
+    <div class="actions">
+      <button class="primary" id="tCheck" type="button">Prüfen</button>
+      <button id="tSol" class="ghost" type="button">Lösung zeigen</button>
+      <button id="tNew" type="button">Neue Aufgabe</button>
+    </div>
+    <div class="feedback" id="tFb"></div>
+    <div class="solution" id="tSolBox" hidden></div>
+  </div>
+</section>
+
+<!-- ============ CHECKLISTE ============ -->
+<section class="card" id="checkliste">
+  <h2>Meine Selbst-Checkliste</h2>
+  <p>Haken Sie nur ab, was Sie ohne Hilfe können.</p>
+  <ul class="check">
+    <li><label><input type="checkbox" data-store="c1"> Ich kann m mit einem Steigungsdreieck aus dem Graphen ablesen, auch wenn die Gerade fällt.</label></li>
+    <li><label><input type="checkbox" data-store="c2"> Ich kann b am Graphen ablesen und verwechsle ihn nicht mit der Nullstelle.</label></li>
+    <li><label><input type="checkbox" data-store="c3"> Ich kann m aus einer Wertetabelle bestimmen, auch wenn x nicht in 1er-Schritten wächst.</label></li>
+    <li><label><input type="checkbox" data-store="c4"> Ich kann b aus einer Tabelle zurückrechnen, wenn der Wert bei <span class="eq">x = 0</span> fehlt.</label></li>
+    <li><label><input type="checkbox" data-store="c5"> Ich kann m aus zwei Punkten berechnen, auch mit negativen Koordinaten.</label></li>
+    <li><label><input type="checkbox" data-store="c6"> Ich kann b durch Einsetzen eines Punktes bestimmen.</label></li>
+    <li><label><input type="checkbox" data-store="c7"> Ich mache am Ende eine Probe mit einem zweiten Punkt.</label></li>
+    <li><label><input type="checkbox" data-store="c8"> Ich kann in einer Sachaufgabe erklären, was m und b bedeuten.</label></li>
+  </ul>
+</section>
+
+</div>
+</main>
+
+<footer>Ihre Eingaben bleiben in diesem Browser. Es gibt keine Anmeldung, und es wird nichts übermittelt.</footer>
+
+<script>
+(function(){
+"use strict";
+var KEY = "lf-steigung-ef-v1";
+var store = {};
+try { store = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch(e){ store = {}; }
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(store)); } catch(e){} }
+store.solved = store.solved || {};
+store.inputs = store.inputs || {};
+store.text = store.text || {};
+store.train = store.train || {ok:0, n:0};
+
+/* ---------- Zahlen ---------- */
+var MINUS = "−";
+function parseNum(s){
+  if (s == null) return null;
+  s = String(s).trim().replace(/[−–—]/g,"-").replace(/\s+/g,"").replace(/,/g,".");
+  if (s === "") return null;
+  var m = s.match(/^([+-]?\d*\.?\d+)\/([+-]?\d*\.?\d+)$/);
+  if (m){ var d = parseFloat(m[2]); if (d === 0) return null; return parseFloat(m[1]) / d; }
+  if (/^[+-]?\d*\.?\d+$/.test(s)) return parseFloat(s);
+  return null;
+}
+function eqNum(a,b){ return Math.abs(a-b) < 1e-9; }
+function gcd(a,b){ a=Math.abs(a); b=Math.abs(b); while(b){ var t=a%b; a=b; b=t; } return a; }
+function toFrac(v){
+  for (var d=1; d<=12; d++){ var n=Math.round(v*d); if (Math.abs(n/d - v) < 1e-9){ var g=gcd(n,d)||1; return [n/g, d/g]; } }
+  return null;
+}
+function num(v){ var s = String(Math.round(v*1000)/1000).replace(".",","); return s.replace("-", MINUS); }
+function fracHTML(n,d){ return '<span class="fr"><span>'+n+'</span><span>'+d+'</span></span>'; }
+function val(v){ // Zahl als HTML (Bruch wenn nötig)
+  var f = toFrac(v); if (!f) return num(v);
+  if (f[1] === 1) return num(f[0]);
+  return (f[0]<0?MINUS:"") + fracHTML(Math.abs(f[0]), f[1]);
+}
+function lineHTML(name, m, b){
+  var s = name + "(x) = ";
+  var t = "";
+  if (!eqNum(m,0)){
+    if (eqNum(m,1)) t = "x"; else if (eqNum(m,-1)) t = MINUS+"x"; else t = val(m) + "x";
+  }
+  if (t === "") t = num(b);
+  else if (!eqNum(b,0)) t += (b<0 ? " "+MINUS+" " : " + ") + num(Math.abs(b));
+  return '<span class="eq">' + s + t + '</span>';
+}
+
+/* ---------- Graph (SVG) ---------- */
+function graph(opt){
+  var u = opt.u || 34, x0=opt.xmin, x1=opt.xmax, y0=opt.ymin, y1=opt.ymax;
+  var pad = 22, W = (x1-x0)*u + pad*2, H = (y1-y0)*u + pad*2;
+  function X(x){ return pad + (x-x0)*u; } function Y(y){ return pad + (y1-y)*u; }
+  var s = '<svg viewBox="0 0 '+W+' '+H+'" width="'+Math.min(W, opt.maxw||W)+'" style="max-width:100%;height:auto" role="img" aria-label="'+(opt.label||"Koordinatensystem")+'">';
+  s += '<defs><clipPath id="c'+opt.id+'"><rect x="'+X(x0)+'" y="'+Y(y1)+'" width="'+(x1-x0)*u+'" height="'+(y1-y0)*u+'"/></clipPath>';
+  s += '<marker id="ar'+opt.id+'" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker></defs>';
+  s += '<rect x="'+X(x0)+'" y="'+Y(y1)+'" width="'+(x1-x0)*u+'" height="'+(y1-y0)*u+'" fill="#fff"/>';
+  for (var i=Math.ceil(x0*2)/2; i<=x1; i+=0.5){ s += '<line x1="'+X(i)+'" y1="'+Y(y0)+'" x2="'+X(i)+'" y2="'+Y(y1)+'" stroke="'+(i%1?'#eef0f3':'#d5dae1')+'" stroke-width="1"/>'; }
+  for (var j=Math.ceil(y0*2)/2; j<=y1; j+=0.5){ s += '<line x1="'+X(x0)+'" y1="'+Y(j)+'" x2="'+X(x1)+'" y2="'+Y(j)+'" stroke="'+(j%1?'#eef0f3':'#d5dae1')+'" stroke-width="1"/>'; }
+  s += '<line x1="'+X(x0)+'" y1="'+Y(0)+'" x2="'+(X(x1)+10)+'" y2="'+Y(0)+'" stroke="#333" stroke-width="1.4" marker-end="url(#ar'+opt.id+')"/>';
+  s += '<line x1="'+X(0)+'" y1="'+Y(y0)+'" x2="'+X(0)+'" y2="'+(Y(y1)-10)+'" stroke="#333" stroke-width="1.4" marker-end="url(#ar'+opt.id+')"/>';
+  s += '<text x="'+(X(x1)+4)+'" y="'+(Y(0)-8)+'" font-size="13" font-style="italic">x</text><text x="'+(X(0)+8)+'" y="'+(Y(y1)-2)+'" font-size="13" font-style="italic">y</text>';
+  for (var a=Math.ceil(x0); a<=Math.floor(x1); a++){ if(a===0) continue; s += '<line x1="'+X(a)+'" y1="'+(Y(0)-3)+'" x2="'+X(a)+'" y2="'+(Y(0)+3)+'" stroke="#333"/><text x="'+X(a)+'" y="'+(Y(0)+15)+'" font-size="11.5" text-anchor="middle">'+num(a)+'</text>'; }
+  for (var c=Math.ceil(y0); c<=Math.floor(y1); c++){ if(c===0) continue; s += '<line x1="'+(X(0)-3)+'" y1="'+Y(c)+'" x2="'+(X(0)+3)+'" y2="'+Y(c)+'" stroke="#333"/><text x="'+(X(0)-6)+'" y="'+(Y(c)+4)+'" font-size="11.5" text-anchor="end">'+num(c)+'</text>'; }
+  s += '<text x="'+(X(0)-6)+'" y="'+(Y(0)+15)+'" font-size="11.5" text-anchor="end">0</text>';
+  (opt.extra||[]).forEach(function(e){ s += e(X,Y); });
+  s += '<g clip-path="url(#c'+opt.id+')">';
+  (opt.lines||[]).forEach(function(L){ s += '<line x1="'+X(x0-1)+'" y1="'+Y(L.m*(x0-1)+L.b)+'" x2="'+X(x1+1)+'" y2="'+Y(L.m*(x1+1)+L.b)+'" stroke="'+L.color+'" stroke-width="2.4"/>'; });
+  s += '</g>';
+  (opt.lines||[]).forEach(function(L){ if(L.lx!=null) s += '<text x="'+X(L.lx)+'" y="'+Y(L.ly)+'" font-size="16" font-style="italic" fill="'+L.color+'">'+L.name+'</text>'; });
+  (opt.points||[]).forEach(function(P){ s += '<circle cx="'+X(P.x)+'" cy="'+Y(P.y)+'" r="4" fill="#1d2433"/>' + (P.name?'<text x="'+(X(P.x)+7)+'" y="'+(Y(P.y)-7)+'" font-size="13">'+P.name+'</text>':''); });
+  return s + '</svg>';
+}
+var TEAL="#1f6f78", ORANGE="#c2571a";
+document.getElementById("gExample").innerHTML = graph({id:"ex",xmin:-1.5,xmax:3.5,ymin:-1.5,ymax:6.5,u:28,lines:[{m:2,b:1,color:TEAL,name:"f",lx:0.3,ly:5.6}],points:[{x:0,y:1,name:"P"},{x:2,y:5,name:"Q"}],
+  extra:[function(X,Y){ return '<path d="M'+X(0)+','+Y(1)+' L'+X(2)+','+Y(1)+' L'+X(2)+','+Y(5)+'" fill="none" stroke="'+ORANGE+'" stroke-width="2" stroke-dasharray="5 3"/><text x="'+X(1)+'" y="'+(Y(1)+16)+'" font-size="12" text-anchor="middle" fill="'+ORANGE+'">2</text><text x="'+(X(2)+6)+'" y="'+Y(3)+'" font-size="12" fill="'+ORANGE+'">4</text>'; }],
+  label:"Beispielgerade f durch P(0|1) und Q(2|5) mit Steigungsdreieck"});
+document.getElementById("g1").innerHTML = graph({id:"g1",xmin:-2.5,xmax:6.5,ymin:-3.5,ymax:5.5,u:38,maxw:420,
+  lines:[{m:-2,b:4,color:TEAL,name:"g",lx:0.35,ly:4.75},{m:0.5,b:-1,color:ORANGE,name:"h",lx:5.6,ly:2.25}],
+  label:"Geraden g und h im Koordinatensystem"});
+
+/* ---------- Teilaufgaben ---------- */
+var parts = Array.prototype.slice.call(document.querySelectorAll(".part[data-id]"));
+function fieldsOf(p){ return Array.prototype.slice.call(p.querySelectorAll("input[data-ans],select[data-ans]")); }
+
+function live(p){
+  var box = p.querySelector(".live"); if (!box) return;
+  var mi = p.querySelector('input[data-role="m"]'), bi = p.querySelector('input[data-role="b"]');
+  if (!mi || !bi) return;
+  var m = parseNum(mi.value), b = parseNum(bi.value);
+  box.innerHTML = (m!=null && b!=null) ? "Ihre Gleichung: " + lineHTML(p.dataset.fname||"f", m, b) : "";
+}
+
+function check(p, silent){
+  var fb = p.querySelector(".feedback"); var msgs = []; var allOk = true; var empty = false;
+  fieldsOf(p).forEach(function(el){
+    el.classList.remove("ok","bad");
+    var ans = el.dataset.ans;
+    if (el.tagName === "SELECT"){
+      if (!el.value){ empty = true; allOk = false; return; }
+      if (el.value === ans) el.classList.add("ok"); else { el.classList.add("bad"); allOk = false; }
+      return;
+    }
+    var v = parseNum(el.value);
+    if (el.value.trim() === ""){ empty = true; allOk = false; return; }
+    if (v == null){ el.classList.add("bad"); allOk = false; msgs.push("Die Eingabe „"+el.value+"“ kann ich nicht lesen. Schreiben Sie z. B. −2, 1/2 oder 0,5."); return; }
+    if (eqNum(v, parseFloat(ans))){ el.classList.add("ok"); return; }
+    el.classList.add("bad"); allOk = false;
+    try { var err = JSON.parse(el.dataset.err || "{}"); for (var k in err){ if (eqNum(v, parseFloat(k))) msgs.push(err[k]); } } catch(e){}
+  });
+  if (silent) return allOk;
+  var html = "";
+  if (allOk){
+    html = '<div class="msg ok">Richtig. Machen Sie noch eine Probe mit einem zweiten Punkt, wenn es eine gibt.</div>';
+    store.solved[p.dataset.id] = true;
+  } else {
+    if (empty) msgs.unshift("Füllen Sie alle Felder aus.");
+    if (!msgs.length) msgs.push("Noch nicht richtig. Rot markierte Felder prüfen. Ein Tipp hilft weiter.");
+    html = msgs.map(function(t){ return '<div class="msg bad">'+t+'</div>'; }).join("");
+  }
+  fb.innerHTML = html;
+  save(); progress();
+  return allOk;
+}
+
+parts.forEach(function(p){
+  var id = p.dataset.id;
+  fieldsOf(p).forEach(function(el, i){
+    var k = id + ":" + i;
+    if (store.inputs[k] != null) el.value = store.inputs[k];
+    var ev = el.tagName === "SELECT" ? "change" : "input";
+    el.addEventListener(ev, function(){ store.inputs[k] = el.value; el.classList.remove("ok","bad"); live(p); save(); });
+    if (el.tagName === "INPUT") el.addEventListener("keydown", function(e){ if (e.key === "Enter") check(p); });
+  });
+  live(p);
+  if (store.solved[id] && check(p, true)) { fieldsOf(p).forEach(function(el){ el.classList.add("ok"); }); }
+  p.querySelector(".check").addEventListener("click", function(){ check(p); });
+  var hb = p.querySelector(".hint"); var hints = p.querySelectorAll(".hints p");
+  hb.addEventListener("click", function(){
+    for (var i=0;i<hints.length;i++){ if (hints[i].hidden){ hints[i].hidden = false; if (i === hints.length-1) hb.disabled = true; return; } }
+  });
+  var sb = p.querySelector(".sol"), sol = p.querySelector(".solution");
+  sb.addEventListener("click", function(){ sol.hidden = !sol.hidden; sb.textContent = sol.hidden ? "Lösung zeigen" : "Lösung ausblenden"; });
+});
+
+function progress(){
+  var total = parts.length, done = parts.filter(function(p){ return store.solved[p.dataset.id]; }).length;
+  document.getElementById("barFill").style.width = (100*done/total) + "%";
+  document.getElementById("barText").textContent = done + " von " + total + " Teilaufgaben richtig";
+  var secs = {"1":["1a","1b"],"2":["2a","2b","2c"],"3":["3a1","3a2","3b","3c"],"4":["4a","4b","4c","4d"],"Z":["Z"]};
+  Array.prototype.forEach.call(document.querySelectorAll("nav.toc a[data-sec]"), function(a){
+    var ids = secs[a.dataset.sec], ok = ids.every(function(i){ return store.solved[i]; });
+    var t = a.querySelector(".tick"); if (ok && !t){ a.insertAdjacentHTML("beforeend",' <span class="tick">✓</span>'); } else if (!ok && t){ t.remove(); }
+  });
+}
+progress();
+
+/* ---------- Textfelder & Checkliste ---------- */
+Array.prototype.forEach.call(document.querySelectorAll("[data-store]"), function(el){
+  var k = el.dataset.store;
+  if (el.type === "checkbox"){ el.checked = !!store.text[k]; el.addEventListener("change", function(){ store.text[k] = el.checked; save(); }); }
+  else { el.value = store.text[k] || ""; el.addEventListener("input", function(){ store.text[k] = el.value; save(); }); }
+});
+document.querySelector(".sol-ws").addEventListener("click", function(){ var s = document.getElementById("wsSol"); s.hidden = !s.hidden; this.textContent = s.hidden ? "Vorschlag vergleichen" : "Vorschlag ausblenden"; });
+
+document.getElementById("resetBtn").addEventListener("click", function(){
+  var b = this;
+  if (b.dataset.armed){ store = {solved:{},inputs:{},text:{},train:{ok:0,n:0}}; save(); location.reload(); return; }
+  b.dataset.armed = "1"; b.textContent = "Wirklich alles löschen? Noch einmal klicken.";
+  setTimeout(function(){ delete b.dataset.armed; b.textContent = "Fortschritt zurücksetzen"; }, 4000);
+});
+
+/* ---------- Training ---------- */
+function rnd(a,b){ return a + Math.floor(Math.random()*(b-a+1)); }
+function pick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+var mode = "graph", cur = null;
+var tPart = document.getElementById("trainPart"), tM = document.getElementById("tM"), tB = document.getElementById("tB");
+function par(v){ return v<0 ? "("+num(v)+")" : num(v); }
+
+function makeGraph(){
+  var slopes = [[1,1],[-1,1],[2,1],[-2,1],[3,1],[-3,1],[1,2],[-1,2],[3,2],[-3,2],[1,3],[-2,3]];
+  var s = pick(slopes), m = s[0]/s[1], b = rnd(-3,3);
+  var x2 = s[1]; if (Math.abs(b + m*x2) > 4.5) x2 = -s[1];
+  var y2 = b + m*x2;
+  var html = '<p class="q"><span class="op">Bestimmen</span> Sie m und b. <span class="op">Geben</span> Sie f(x) <span class="op">an</span>.</p>' +
+    graph({id:"tr"+Date.now(),xmin:-5.5,xmax:5.5,ymin:-5.5,ymax:5.5,u:30,maxw:360,lines:[{m:m,b:b,color:TEAL,name:"f",lx:null}],label:"Gerade f"});
+  var dir = s[0] > 0 ? "nach oben" : "nach unten";
+  var dx = Math.abs(x2), dy = Math.abs(y2-b);
+  var from = x2 > 0 ? '<span class="pt">(0 | '+num(b)+')</span>' : '<span class="pt">('+num(x2)+' | '+num(y2)+')</span>';
+  var to   = x2 > 0 ? '<span class="pt">('+num(x2)+' | '+num(y2)+')</span>' : '<span class="pt">(0 | '+num(b)+')</span>';
+  var sol = '<p>Von '+from+' aus '+dx+' nach rechts und '+dy+' '+dir+' bis '+to+': <span class="eq">m = '+fracHTML((s[0]<0?MINUS:"")+dy, dx)+' = '+val(m)+'</span>.</p>' +
+    '<p>f schneidet die y-Achse bei '+num(b)+', also <span class="eq">b = '+num(b)+'</span>.</p><p>'+lineHTML("f",m,b)+'</p>';
+  return {m:m,b:b,html:html,sol:sol};
+}
+function makeTable(){
+  var step = pick([1,1,2,2,3]);
+  var m = pick([1,2,3,-1,-2,-3]); if (step === 2 && Math.random()<.5) m = pick([1,-1,3,-3])/2;
+  var b = rnd(-5,6);
+  var hide0 = Math.random() < .5, uneven = !hide0 && Math.random() < .5;
+  var xs = [0,step,2*step,3*step,4*step]; if (uneven) xs = [0,step,2*step,4*step,5*step];
+  var cells = xs.map(function(x){ return (x===0 && hide0) ? '<td class="miss">?</td>' : '<td>'+num(m*x+b)+'</td>'; }).join("");
+  var html = '<p class="q"><span class="op">Bestimmen</span> Sie m und b. <span class="op">Geben</span> Sie f(x) <span class="op">an</span>.</p>' +
+    '<table class="wt"><tr><th>x</th>'+xs.map(function(x){return '<td>'+x+'</td>';}).join("")+'</tr><tr><th>f(x)</th>'+cells+'</tr></table>';
+  var dy = m*step;
+  var sol = '<p>Wird x um '+step+' größer, '+(dy>0?'wird y um '+num(dy)+' größer':'wird y um '+num(-dy)+' kleiner')+': <span class="eq">m = '+fracHTML(num(dy), step)+' = '+val(m)+'</span>.</p>';
+  if (uneven) sol += '<p>Achtung: Von <span class="eq">x = '+2*step+'</span> auf <span class="eq">x = '+4*step+'</span> wird x um '+2*step+' größer. Auch dort gilt <span class="eq">m = '+fracHTML(num(2*dy), 2*step)+' = '+val(m)+'</span>.</p>';
+  sol += hide0 ? '<p>Von <span class="eq">x = '+step+'</span> zurück zu <span class="eq">x = 0</span>: <span class="eq">'+num(m*step+b)+' '+(dy>0?MINUS+' '+num(dy):'+ '+num(-dy))+' = '+num(b)+'</span>, also <span class="eq">b = '+num(b)+'</span>.</p>'
+               : '<p>Bei <span class="eq">x = 0</span> steht '+num(b)+', also <span class="eq">b = '+num(b)+'</span>.</p>';
+  sol += '<p>'+lineHTML("f",m,b)+'</p>';
+  return {m:m,b:b,html:html,sol:sol};
+}
+function makePoints(){
+  var s = pick([[1,1],[2,1],[3,1],[-1,1],[-2,1],[-3,1],[1,2],[-1,2],[3,2],[-3,2]]);
+  var m = s[0]/s[1], b = rnd(-5,5);
+  var x1 = s[1]*rnd(-2,1), x2;
+  do { x2 = x1 + s[1]*rnd(1,3); } while (x2 === x1);
+  if (Math.random()<.5){ var t=x1; x1=x2; x2=t; }
+  var y1 = m*x1+b, y2 = m*x2+b;
+  var html = '<p class="q"><span class="op">Bestimmen</span> Sie die Funktionsgleichung der Geraden durch <span class="pt">P('+num(x1)+' | '+num(y1)+')</span> und <span class="pt">Q('+num(x2)+' | '+num(y2)+')</span>.</p>';
+  var sol = '<p><span class="eq">m = '+fracHTML(num(y2)+' '+MINUS+' '+par(y1), num(x2)+' '+MINUS+' '+par(x1))+' = '+fracHTML(num(y2-y1), num(x2-x1))+' = '+val(m)+'</span></p>' +
+    '<p>P einsetzen: <span class="eq">'+num(y1)+' = '+val(m)+' · '+par(x1)+' + b</span>, also <span class="eq">'+num(y1)+' = '+num(m*x1)+' + b</span> und <span class="eq">b = '+num(b)+'</span>.</p>' +
+    '<p>'+lineHTML("f",m,b)+'. Probe mit Q: <span class="eq">f('+num(x2)+') = '+num(y2)+'</span>. Stimmt.</p>';
+  return {m:m,b:b,html:html,sol:sol};
+}
+function newTask(){
+  cur = mode === "graph" ? makeGraph() : mode === "table" ? makeTable() : makePoints();
+  document.getElementById("trainTask").innerHTML = cur.html;
+  document.getElementById("tSolBox").innerHTML = '<p class="tag">Lösung</p>' + cur.sol;
+  document.getElementById("tSolBox").hidden = true;
+  document.getElementById("tSol").textContent = "Lösung zeigen";
+  document.getElementById("tFb").innerHTML = "";
+  tM.value = ""; tB.value = ""; tM.className = ""; tB.className = ""; cur.counted = false;
+  tPart.querySelector(".live").innerHTML = "";
+}
+function score(){ document.getElementById("trainScore").textContent = store.train.n ? ("Beim Training richtig: " + store.train.ok + " von " + store.train.n) : ""; }
+[tM,tB].forEach(function(el){ el.addEventListener("input", function(){ el.className=""; var m=parseNum(tM.value), b=parseNum(tB.value); tPart.querySelector(".live").innerHTML = (m!=null&&b!=null) ? "Ihre Gleichung: "+lineHTML("f",m,b) : ""; }); el.addEventListener("keydown", function(e){ if(e.key==="Enter") document.getElementById("tCheck").click(); }); });
+document.getElementById("tCheck").addEventListener("click", function(){
+  var m = parseNum(tM.value), b = parseNum(tB.value), fb = document.getElementById("tFb");
+  if (m==null || b==null){ fb.innerHTML = '<div class="msg bad">Tragen Sie m und b ein, z. B. −2, 1/2 oder 0,5.</div>'; return; }
+  var okM = eqNum(m,cur.m), okB = eqNum(b,cur.b);
+  tM.className = okM?"ok":"bad"; tB.className = okB?"ok":"bad";
+  if (!cur.counted){ store.train.n++; if (okM&&okB) store.train.ok++; cur.counted = true; save(); score(); }
+  var msg = [];
+  if (okM && okB) msg.push('<div class="msg ok">Richtig. Weiter mit „Neue Aufgabe“.</div>');
+  else {
+    if (!okM && eqNum(m,-cur.m)) msg.push('<div class="msg bad">Bei m stimmt der Betrag, aber nicht das Vorzeichen.</div>');
+    else if (!okM && !eqNum(cur.m,0) && eqNum(m,1/cur.m)) msg.push('<div class="msg bad">Bei m sind oben und unten im Bruch vertauscht.</div>');
+    else if (!okM) msg.push('<div class="msg bad">m stimmt noch nicht.</div>');
+    if (!okB) msg.push('<div class="msg bad">b stimmt noch nicht.'+(okM?' Prüfen Sie das Einsetzen bzw. Ablesen.':'')+'</div>');
+  }
+  fb.innerHTML = msg.join("");
+});
+document.getElementById("tSol").addEventListener("click", function(){ var s=document.getElementById("tSolBox"); s.hidden=!s.hidden; this.textContent = s.hidden?"Lösung zeigen":"Lösung ausblenden"; });
+document.getElementById("tNew").addEventListener("click", newTask);
+Array.prototype.forEach.call(document.querySelectorAll(".train-head button"), function(btn){
+  btn.addEventListener("click", function(){ mode = btn.dataset.mode; Array.prototype.forEach.call(document.querySelectorAll(".train-head button"), function(x){ x.classList.toggle("on", x===btn); }); newTask(); });
+});
+newTask(); score();
+})();
+</script>
+</body>
+</html>
